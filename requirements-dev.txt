@@ -1,0 +1,6 @@
+# What CI needs: the API's packages, plus the test and lint tools. No Airflow, no MLflow.
+-r requirements-api.txt
+sqlalchemy>=2.0,<2.1
+pytest==9.2.0
+httpx==0.29.0
+ruff==0.17.8

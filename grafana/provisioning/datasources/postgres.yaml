@@ -1,0 +1,17 @@
+# The Postgres data source. Host is the compose SERVICE NAME (postgres:5432), not localhost.
+apiVersion: 1
+datasources:
+  - name: Telco Postgres
+    uid: telco-pg
+    type: grafana-postgresql-datasource
+    access: proxy
+    url: postgres:5432
+    user: mlops
+    isDefault: true
+    jsonData:
+      database: telco
+      sslmode: disable
+      postgresVersion: 1600
+      timescaledb: false
+    secureJsonData:
+      password: mlops

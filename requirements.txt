@@ -1,0 +1,19 @@
+# The local environment (.venv): Airflow runs the tasks with the same MLflow, DVC and
+# scikit-learn that train and load the model.
+apache-airflow==3.1.8
+mlflow==3.8.1
+dvc==3.66.1
+scikit-learn==1.6.1
+pandas==2.3.3
+numpy==2.5.5
+joblib==1.6.0
+# Airflow 3.1 accepts SQLAlchemy 2.1, but MLflow 3.8 does not: keep 2.0.x.
+sqlalchemy>=2.0,<2.1
+psycopg2-binary==2.9.13
+# the API and the tests, so they also run outside Docker
+fastapi==0.117.1
+uvicorn==0.57.0
+pydantic==2.14.4
+pytest==9.2.0
+httpx==0.29.0
+ruff==0.17.8

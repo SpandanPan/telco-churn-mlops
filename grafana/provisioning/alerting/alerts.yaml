@@ -1,0 +1,63 @@
+# The alert, as code: a contact point (where to send) and a rule (when to fire).
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: alerts-receiver
+    receivers:
+      - uid: telco-alerts-webhook
+        type: webhook
+        settings:
+          url: http://alerts:9000/          # the compose service name, not localhost
+          httpMethod: POST
+
+groups:
+  - orgId: 1
+    name: telco-drift                       # evaluation group: checked every minute
+    folder: Telco churn
+    interval: 1m
+    rules:
+      - uid: telco-charges-drift
+        title: Monthly charges drift
+        condition: C
+        for: 0s                             # the query already looks at three days
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: monthly_charges PSI is in the drift band (>= 0.25) on the last 3 scored days
+        labels:
+          team: churn
+          severity: page
+        notification_settings:
+          receiver: alerts-receiver
+        data:
+          - refId: A                        # how many of the last 3 days had monthly_charges in drift
+            relativeTimeRange: { from: 600, to: 0 }
+            datasourceUid: telco-pg
+            model:
+              refId: A
+              datasource: { type: grafana-postgresql-datasource, uid: telco-pg }
+              editorMode: code
+              format: table
+              rawQuery: true
+              rawSql: >-
+                SELECT count(*) AS drift_days FROM drift_daily
+                WHERE feature = 'monthly_charges' AND status = 'drift'
+                AND event_date > (SELECT max(event_date) - 3 FROM drift_daily)
+          - refId: B                        # reduce: one number
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: reduce
+              expression: A
+              reducer: last
+              datasource: { type: __expr__, uid: __expr__ }
+          - refId: C                        # fire when all 3 days are in drift
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              datasource: { type: __expr__, uid: __expr__ }
+              conditions:
+                - evaluator: { type: gt, params: [2] }

@@ -1,0 +1,9 @@
+# Load every dashboard JSON in this folder when Grafana starts.
+apiVersion: 1
+providers:
+  - name: telco
+    folder: Telco churn
+    type: file
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards

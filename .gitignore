@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+# runtime state: Airflow history, MLflow store, DVC remote, exported model
+airflow/home/
+mlflow.db
+mlruns/
+.dvc-store/
+models/
+# data/raw/customers.csv is tracked by DVC (its .dvc file is in Git)

@@ -1,0 +1,9 @@
+# The API container's packages (pinned to the same versions that trained the model)
+fastapi==0.117.1
+uvicorn==0.57.0
+pydantic==2.14.4
+scikit-learn==1.6.1
+pandas==2.3.3
+numpy==2.5.5
+joblib==1.6.0
+psycopg2-binary==2.9.13

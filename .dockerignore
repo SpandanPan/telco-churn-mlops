@@ -1,0 +1,12 @@
+.git
+.venv
+.dvc/cache
+__pycache__
+.pytest_cache
+mlflow.db
+mlruns
+airflow
+data
+models
+tests
+grafana
